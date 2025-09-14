@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANAROIX - Curso Completo de Python</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "python-blue": "#3776ab",
+              "python-yellow": "#ffd43b",
+              "anaroix-gold": "#ffd700",
+              "anaroix-black": "#1a1a1a",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgb(255, 234, 0);
+      }
+      .python-gradient {
+        background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%);
+      }
+      .anaroix-gradient {
+        background: linear-gradient(135deg, #1a1a1a 0%, #ffd700 100%);
+      }
+      .fade-in {
+        animation: fadeIn 0.6s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .anaroix-font {
+        font-family: "Times New Roman", serif;
+        letter-spacing: 0.1em;
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <nav class="container mx-auto px-4 sm:px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 flex items-center justify-center">
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 60 60"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Golden sphere with metallic shine -->
+                <defs>
+                  <radialGradient id="goldGradient" cx="0.3" cy="0.3" r="0.8">
+                    <stop
+                      offset="0%"
+                      style="stop-color: #fff8dc; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="30%"
+                      style="stop-color: #ffd700; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="70%"
+                      style="stop-color: #daa520; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #b8860b; stop-opacity: 1"
+                    />
+                  </radialGradient>
+                  <ellipse
+                    id="highlight"
+                    cx="25"
+                    cy="25"
+                    rx="3"
+                    ry="2"
+                    fill="#fff8dc"
+                    opacity="0.6"
+                  />
+                </defs>
+
+                <!-- Main golden sphere -->
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="10"
+                  fill="url(#goldGradient)"
+                  stroke="#b8860b"
+                  stroke-width="0.5"
+                />
+                <use href="#highlight" transform="translate(5,5)" />
+
+                <!-- Black serpent forming elegant S curve around sphere -->
+                <path
+                  d="M15 20 Q20 15 25 18 Q30 22 35 18 Q40 15 45 20 Q42 25 38 28 Q35 30 30 30 Q25 30 22 32 Q18 35 15 40 Q20 45 25 42 Q30 38 35 42 Q40 45 45 40"
+                  stroke="#1a1a1a"
+                  stroke-width="4"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Serpent head with dragon-like features -->
+                <ellipse cx="45" cy="40" rx="3" ry="2" fill="#1a1a1a" />
+                <!-- Slightly open mouth -->
+                <path
+                  d="M47 40 L48 41"
+                  stroke="#333"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+                <!-- Golden eye with light reflection -->
+                <circle cx="46" cy="39.5" r="1" fill="#ffd700" />
+                <circle cx="46.3" cy="39.2" r="0.3" fill="#fff8dc" />
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <h1
+                class="text-xl sm:text-2xl font-bold text-anaroix-black anaroix-font"
+              >
+                ANAROIX
+              </h1>
+              <span class="text-xs text-gray-600 tracking-wide"
+                >PYTHON ACADEMY</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <button
+              onclick="scrollToSection('course')"
+              class="bg-anaroix-black text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
+            >
+              Ver Curso
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg py-16 sm:py-24">
+      <div class="container mx-auto px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto fade-in">
+          <h2
+            class="text-3xl sm:text-5xl font-bold text-gray-800 mb-6 leading-tight"
+          >
+            Aprenda Python do Zero
+          </h2>
+          <p class="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed">
+            Curso completo de Python para iniciantes. Aprenda programação de
+            forma prática com projetos reais e metodologia comprovada.
+          </p>
+
+          <div
+            class="flex flex-wrap justify-center items-center gap-6 mb-8 text-sm"
+          >
+            <div
+              class="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm"
+            >
+              <span class="text-anaroix-gold mr-2">📚</span>
+              <span class="font-medium">10 capítulos em PDF</span>
+            </div>
+            <div
+              class="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm"
+            >
+              <span class="text-anaroix-gold mr-2">💻</span>
+              <span class="font-medium">Projetos práticos</span>
+            </div>
+            <div
+              class="flex items-center bg-white px-4 py-2 rounded-lg shadow-sm"
+            >
+              <span class="text-anaroix-gold mr-2">🎓</span>
+              <span class="font-medium">Certificado de conclusão</span>
+            </div>
+          </div>
+
+          <button
+            onclick="scrollToSection('course')"
+            class="bg-anaroix-black text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-800 transition-colors shadow-lg"
+          >
+            Ver Detalhes do Curso
+          </button>
+
+          <p class="text-sm text-gray-500 mt-4">
+            Acesso vitalício • Suporte incluído • Garantia de satisfação
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Python Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-800 mb-4">
+              Por que Python?
+            </h3>
+            <p class="text-lg text-gray-600">
+              A linguagem mais popular do mundo para iniciantes
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+              <div
+                class="w-16 h-16 anaroix-gradient rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-white text-2xl">🚀</span>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-800 mb-3">
+                Fácil de Aprender
+              </h4>
+              <p class="text-gray-600">
+                Sintaxe simples e intuitiva, perfeita para quem está começando
+                na programação.
+              </p>
+            </div>
+
+            <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+              <div
+                class="w-16 h-16 anaroix-gradient rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-white text-2xl">💼</span>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-800 mb-3">
+                Alta Demanda
+              </h4>
+              <p class="text-gray-600">
+                Uma das linguagens mais procuradas no mercado de trabalho
+                atualmente.
+              </p>
+            </div>
+
+            <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+              <div
+                class="w-16 h-16 anaroix-gradient rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-white text-2xl">🔧</span>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-800 mb-3">Versátil</h4>
+              <p class="text-gray-600">
+                Use para web, análise de dados, inteligência artificial e muito
+                mais.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Details Section -->
+    <section id="course" class="py-16 gradient-bg">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-800 mb-4">
+              Conteúdo do Curso
+            </h3>
+            <p class="text-lg text-gray-600">
+              10 capítulos completos para dominar Python
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">1</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Introdução ao Python
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Instalação, configuração e primeiros passos
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">2</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Variáveis e Tipos de Dados
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Strings, números, listas e dicionários
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">3</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Estruturas de Controle
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    If/else, loops e estruturas condicionais
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">4</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">Funções</h4>
+                  <p class="text-gray-600 text-sm">
+                    Criando e usando funções personalizadas
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">5</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Manipulação de Arquivos
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Lendo e escrevendo arquivos de texto
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">6</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Programação Orientada a Objetos
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Classes, objetos e herança
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">7</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Bibliotecas Essenciais
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    NumPy, Pandas e Matplotlib
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">8</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    APIs e Web Scraping
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Coletando dados da internet
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">9</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Projetos Práticos
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Calculadora, jogo da forca e análise de dados
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-8 h-8 bg-anaroix-black rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-anaroix-gold font-bold text-sm">10</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Próximos Passos
+                  </h4>
+                  <p class="text-gray-600 text-sm">
+                    Como continuar sua jornada em Python
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <h3 class="text-3xl font-bold text-gray-800 mb-4">
+            Comece Hoje Mesmo
+          </h3>
+          <p class="text-lg text-gray-600 mb-12">
+            Investimento único com acesso vitalício
+          </p>
+
+          <div
+            class="bg-gradient-to-br from-anaroix-black to-gray-800 rounded-2xl p-8 text-white shadow-xl"
+          >
+            <div class="mb-6">
+              <div class="text-4xl font-bold mb-2 text-anaroix-gold">
+                R$ 9,90
+              </div>
+              <div class="text-gray-300">Pagamento único</div>
+            </div>
+
+            <div class="space-y-4 mb-8 text-left">
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>10 capítulos completos em PDF</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>Projetos práticos com código fonte</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>Certificado de conclusão</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>Acesso vitalício ao conteúdo</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>Suporte por email</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-anaroix-gold mr-3">✓</span>
+                <span>Garantia de 30 dias</span>
+              </div>
+            </div>
+
+            <button
+              onclick="redirectToPurchase()"
+              class="w-full bg-anaroix-gold text-anaroix-black font-bold py-4 px-8 rounded-lg text-lg hover:bg-yellow-400 transition-colors shadow-lg"
+            >
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="flex items-center justify-center space-x-3 mb-6">
+            <div class="w-12 h-12 flex items-center justify-center">
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 60 60"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Golden sphere with metallic shine -->
+                <defs>
+                  <radialGradient
+                    id="goldGradientFooter"
+                    cx="0.3"
+                    cy="0.3"
+                    r="0.8"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #fff8dc; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="30%"
+                      style="stop-color: #ffd700; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="70%"
+                      style="stop-color: #daa520; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #b8860b; stop-opacity: 1"
+                    />
+                  </radialGradient>
+                </defs>
+
+                <!-- Main golden sphere -->
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="10"
+                  fill="url(#goldGradientFooter)"
+                  stroke="#b8860b"
+                  stroke-width="0.5"
+                />
+
+                <!-- White serpent for footer visibility -->
+                <path
+                  d="M15 20 Q20 15 25 18 Q30 22 35 18 Q40 15 45 20 Q42 25 38 28 Q35 30 30 30 Q25 30 22 32 Q18 35 15 40 Q20 45 25 42 Q30 38 35 42 Q40 45 45 40"
+                  stroke="#ffffff"
+                  stroke-width="4"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Serpent head -->
+                <ellipse cx="45" cy="40" rx="3" ry="2" fill="#ffffff" />
+                <!-- Golden eye -->
+                <circle cx="46" cy="39.5" r="1" fill="#ffd700" />
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <h4 class="text-xl font-bold anaroix-font">ANAROIX</h4>
+              <span class="text-xs text-gray-400 tracking-wide"
+                >PYTHON ACADEMY</span
+              >
+            </div>
+          </div>
+
+          <p class="text-gray-400 mb-6">
+            Transformando iniciantes em programadores Python competentes
+          </p>
+
+          <div class="border-t border-gray-700 pt-6">
+            <p class="text-gray-500 text-sm">
+              © 2024 ANAROIX. Todos os direitos reservados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div
+      id="purchaseModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-2xl p-8 max-w-md mx-4 relative">
+        <button
+          onclick="closePurchaseModal()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+        >
+          <span class="text-2xl">×</span>
+        </button>
+
+        <div class="text-center">
+          <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4">
+            <svg
+              width="64"
+              height="64"
+              viewBox="0 0 60 60"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Golden sphere -->
+              <defs>
+                <radialGradient
+                  id="goldGradientModal"
+                  cx="0.3"
+                  cy="0.3"
+                  r="0.8"
+                >
+                  <stop
+                    offset="0%"
+                    style="stop-color: #fff8dc; stop-opacity: 1"
+                  />
+                  <stop
+                    offset="30%"
+                    style="stop-color: #ffd700; stop-opacity: 1"
+                  />
+                  <stop
+                    offset="70%"
+                    style="stop-color: #daa520; stop-opacity: 1"
+                  />
+                  <stop
+                    offset="100%"
+                    style="stop-color: #b8860b; stop-opacity: 1"
+                  />
+                </radialGradient>
+              </defs>
+
+              <circle
+                cx="30"
+                cy="30"
+                r="10"
+                fill="url(#goldGradientModal)"
+                stroke="#b8860b"
+                stroke-width="0.5"
+              />
+
+              <!-- Black serpent -->
+              <path
+                d="M15 20 Q20 15 25 18 Q30 22 35 18 Q40 15 45 20 Q42 25 38 28 Q35 30 30 30 Q25 30 22 32 Q18 35 15 40 Q20 45 25 42 Q30 38 35 42 Q40 45 45 40"
+                stroke="#1a1a1a"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <ellipse cx="45" cy="40" rx="3" ry="2" fill="#1a1a1a" />
+              <circle cx="46" cy="39.5" r="1" fill="#ffd700" />
+            </svg>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-800 mb-2 anaroix-font">
+            ANAROIX
+          </h3>
+          <p class="text-sm text-gray-600 mb-4">Python Academy</p>
+
+          <div class="bg-gray-50 rounded-lg p-4 mb-6">
+            <div class="text-3xl font-bold text-anaroix-gold mb-2">R$ 9,90</div>
+            <div class="text-gray-600">Acesso vitalício</div>
+          </div>
+
+          <p class="text-gray-600 mb-6">
+            Este é um exemplo de página de curso. Em uma implementação real,
+            aqui seria integrado um sistema de pagamento seguro.
+          </p>
+
+          <div class="space-y-3">
+            <button
+              class="w-full bg-anaroix-black text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
+            >
+              Pagar com PIX
+            </button>
+            <button
+              class="w-full bg-gray-100 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+            >
+              Pagar com Cartão
+            </button>
+          </div>
+
+          <p class="text-xs text-gray-500 mt-4">
+            Pagamento seguro • Garantia de 30 dias
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      function redirectToPurchase() {
+        // Redirect to purchase page - link to be provided
+        alert(
+          "Redirecionamento para página de compra será configurado em breve!"
+        );
+      }
+
+      function showPurchaseModal() {
+        const modal = document.getElementById("purchaseModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePurchaseModal() {
+        const modal = document.getElementById("purchaseModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "auto";
+      }
+
+      // Close modal when clicking outside
+      document
+        .getElementById("purchaseModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closePurchaseModal();
+          }
+        });
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closePurchaseModal();
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'97ebf015177882ee',t:'MTc1NzgxMTUyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
